@@ -1,1 +1,8 @@
 docs
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# Modelos demasiado grandes para Git normal
+models/random_forest_v1.joblib
