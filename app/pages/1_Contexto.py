@@ -84,6 +84,7 @@ st.sidebar.page_link("app.py", label="Inicio")
 st.sidebar.page_link("pages/1_Contexto.py", label="Contexto y Datos")
 st.sidebar.page_link("pages/2_EDA.py", label="EDA")
 st.sidebar.page_link("pages/3_Analisis.py", label="Análisis")
+st.sidebar.page_link("pages/4_Modelamiento.py", label="Modelo")
 
 st.title("Demanda Aérea en Chile: Patrones y Oportunidades")
 st.write(
