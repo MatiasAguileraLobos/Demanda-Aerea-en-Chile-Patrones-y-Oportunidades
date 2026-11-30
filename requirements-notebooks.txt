@@ -1,0 +1,6 @@
+# Instala la base compatible con los artefactos y agrega dependencias de notebooks.
+-r requirements.txt
+jupyter>=1.1,<2
+matplotlib>=3.9,<4
+scipy>=1.13,<2
+shap>=0.50,<1

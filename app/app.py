@@ -102,3 +102,10 @@ with col_analisis:
         st.markdown("#### 3. Análisis")
         st.write("Revisa la evolución temporal, los patrones mensuales y la concentración por operador y ruta.")
         st.page_link("pages/3_Analisis.py", label="Ir al Análisis", icon=":material/trending_up:")
+
+col_modelo, _, _ = st.columns(3, gap="large")
+with col_modelo:
+    with st.container(border=True):
+        st.markdown("#### 4. Modelo y pronóstico")
+        st.write("Compara el modelo con referencias simples y prueba una estimación mensual por ruta.")
+        st.page_link("pages/4_Modelamiento.py", label="Ir al modelo", icon=":material/insights:")

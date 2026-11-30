@@ -94,24 +94,53 @@ El proyecto busca explorar patrones y variaciones en la demanda de pasajeros, co
 
 El componente temporal también permitirá evaluar posteriormente la posibilidad de desarrollar modelos para estimar la demanda en periodos futuros.
 
+## Aplicación interactiva para la presentación
+
+La aplicación Streamlit reúne el contexto del proyecto, la exploración de datos,
+el análisis temporal y la demostración del modelo. Para ejecutarla desde la
+carpeta `app/` del repositorio:
+
+```bash
+python -m pip install -r ../requirements.txt
+python -m streamlit run app.py
+```
+
+Para ejecutar también los notebooks, instala sus dependencias adicionales desde
+la raíz del repositorio con `python -m pip install -r requirements-notebooks.txt`.
+
+La página **Modelo y pronóstico** carga el preprocesador y Gradient Boosting
+persistidos en `models/`, compara el resultado con una referencia constante
+(media de entrenamiento) y una regresión lineal de una variable (`PASAJEROS_LAG_1`),
+y permite ejecutar una predicción interactiva para una ruta direccional y un mes.
+Las referencias se ajustan únicamente con entrenamiento.
+
+La comparación usa las filas de `data/splits/test.csv`. Esa partición ya había
+participado en la evaluación del proyecto, por lo que la comparación con las
+referencias es retrospectiva y no constituye una nueva prueba ciega. MAE, RMSE y
+R² se calculan con todas las observaciones; el MAPE se informa sobre el subconjunto
+común con pasajeros reales distintos de cero, ya que la métrica no está definida
+cuando el valor real es cero.
+
+Los artefactos de scikit-learn deben cargarse con la versión utilizada durante su
+entrenamiento, indicada en `requirements.txt`. La predicción interactiva depende
+de los rezagos ingresados o disponibles para los meses calendario exactos; un mes
+sin registro no se interpreta como cero pasajeros.
+
 ## Estructura del repositorio
 
 ```text
-Proyecto_Visualizacion/
-│
+Demanda-Aerea-en-Chile-Patrones-y-Oportunidades/
 ├── app/
-│
+│   ├── app.py
+│   ├── data_loader.py
+│   └── pages/
 ├── data/
+│   ├── raw/
 │   ├── processed/
-│   └── raw/
-│       └── trafico_historico.csv
-│
-├── figures/
-│
+│   └── splits/
+├── models/
 ├── notebooks/
-│   └── notebook_inicial.ipynb
-│
-├── src/
-│
-├── .gitignore
+├── requirements.txt
+├── requirements-notebooks.txt
 └── README.md
+```
